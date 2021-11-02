@@ -1,5 +1,6 @@
 [在线mysql 练习题](https://note.youdao.com/ynoteshare/index.html?id=45d4298f42397bd52ccf6fc716e27ee9&type=note&_time=1635726617583#/)
 
+```sql
 #7. 查询没有学全所有课程的同学的信息
 select DISTINCT student.*
 from
@@ -40,8 +41,8 @@ where sc.CId in (select CId from sc where sc.SId='01')
   and   sc.SId=student.SId;
 
 #9 查询和" 01 "号的同学学习的课程完全相同的其他同学的信息
-# 注意：=ALL(),只适用于 单个值  全等(全满足) 多个值。不适合 多 和 多的关系判断
-# 思路，这是多匹配多筛选过程，即 其他人多课程和 01 人多课程匹配。 采用差集=全集-不匹配集合方法
+#   注意：=ALL(),只适用于 单个值  全等(全满足) 多个值。不适合 多 和 多的关系判断
+#  思路，这是多匹配多筛选过程，即 其他人多课程和 01 人多课程匹配。 采用差集=全集-不匹配集合方法
 
 #9.1 全集(所有人都匹配情况)
 select SId,Scid
@@ -56,3 +57,4 @@ from (select student.*,Scid
 where q.SId != 01 # 过滤01 学生
 group by q.SId
 having sum(case when sc.SId is null then 1 else 0 end) = 0; # 组内没有null 的过滤
+```
