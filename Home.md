@@ -1,6 +1,6 @@
 [在线mysql 练习题](https://note.youdao.com/ynoteshare/index.html?id=45d4298f42397bd52ccf6fc716e27ee9&type=note&_time=1635726617583#/)
 
-`#7. 查询没有学全所有课程的同学的信息
+#7. 查询没有学全所有课程的同学的信息
 select DISTINCT student.*
 from
     (select student.SId,course.CId
@@ -55,4 +55,4 @@ from (select student.*,Scid
     on q.SId =sc.SId and q.scid = sc.CId
 where q.SId != 01 # 过滤01 学生
 group by q.SId
-having sum(case when sc.SId is null then 1 else 0 end) = 0; # 组内没有null 的过滤`
+having sum(case when sc.SId is null then 1 else 0 end) = 0; # 组内没有null 的过滤
